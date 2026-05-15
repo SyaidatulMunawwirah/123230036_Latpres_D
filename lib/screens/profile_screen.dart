@@ -26,74 +26,119 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      backgroundColor: const Color(0xFFF4F7FD),
+      appBar: AppBar(
+        title: const Text('Profile'),
+        backgroundColor: const Color(0xFF2196F3),
+        foregroundColor: Colors.white,
+      ),
+      body: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: colorScheme.primaryContainer,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 30,
-                  backgroundColor: colorScheme.primary,
-                  foregroundColor: colorScheme.onPrimary,
-                  child: const Icon(Icons.person, size: 34),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(28, 22, 28, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Column(
                     children: [
-                      Text(
-                        'Username',
-                        style: Theme.of(context).textTheme.labelMedium
-                            ?.copyWith(color: colorScheme.onPrimaryContainer),
+                      CircleAvatar(
+                        radius: 40,
+                        backgroundColor: const Color(0xFF4285F4),
+                        foregroundColor: Colors.white,
+                        child: const Icon(Icons.person, size: 42),
                       ),
+                      const SizedBox(height: 12),
                       Text(
                         widget.username,
-                        style: Theme.of(context).textTheme.headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w900),
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800),
                       ),
                     ],
                   ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(
-                'Toko online sederhana untuk latihan Flutter. Bisa lihat '
-                'produk, tambah ke cart, dan cek barang pilihan. Kalau cart '
-                'mulai penuh, anggap saja lagi riset harga.',
-                style: Theme.of(context).textTheme.bodyLarge,
+                  const SizedBox(height: 18),
+                  const Divider(color: Color(0xFFB7BEC8), height: 1),
+                  const SizedBox(height: 18),
+                  const _ProfileTextSection(
+                    title: 'Kesan:',
+                    body:
+                        'Belajar Flutter lewat Winda Cantik ternyata seru. Dari login sampai cart, semuanya bikin paham pelan-pelan.',
+                  ),
+                  const SizedBox(height: 18),
+                  const _ProfileTextSection(
+                    title: 'Pesan:',
+                    body:
+                        'Semangat terus belajar ngoding. Kalau error muncul, jangan langsung bete, kadang dia cuma kode yang minta dilihat lagi.',
+                  ),
+                ],
               ),
             ),
           ),
-          const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: _isLoggingOut ? null : _logout,
-            icon: _isLoggingOut
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.logout),
-            label: const Text('Logout'),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, 10, 28, 22),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFFF4138),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                  ),
+                  onPressed: _isLoggingOut ? null : _logout,
+                  icon: _isLoggingOut
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.logout, size: 18),
+                  label: const Text('Logout'),
+                ),
+              ),
+            ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ProfileTextSection extends StatelessWidget {
+  const _ProfileTextSection({required this.title, required this.body});
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          body,
+          style: textTheme.bodyMedium?.copyWith(
+            color: const Color(0xFF3E4652),
+            height: 1.35,
+          ),
+        ),
+      ],
     );
   }
 }
