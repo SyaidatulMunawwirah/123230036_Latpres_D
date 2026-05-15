@@ -73,9 +73,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'Aplikasi ini dibuat untuk latihan responsi Flutter. '
-                'Fitur utamanya meliputi login session, produk dari API, '
-                'detail produk, cart lokal per username, dan logout.',
+                'Toko online sederhana untuk latihan Flutter. Bisa lihat '
+                'produk, tambah ke cart, dan cek barang pilihan. Kalau cart '
+                'mulai penuh, anggap saja lagi riset harga.',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
             ),
